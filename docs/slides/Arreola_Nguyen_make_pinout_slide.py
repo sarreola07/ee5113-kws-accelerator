@@ -8,7 +8,9 @@ positioned labels. Upload it to the online deck as project/slides/pinout.html, a
 project/deck.json. The facts are written in by hand from these files; update them if a port changes:
 - ports, directions and widths: rtl/kws_top.v (kws_int8, kws_int4); memory depths: rtl/kws_accel.v
 - pin sides: flow/tsmc18/kws_int8.io and kws_int4.io (top = weight memory, bottom = input memory,
-  left = control, right = bias memory)
+  left = control, right = bias memory). With io_order = default, Innovus fills the top and bottom edges left
+  to right and the left and right edges bottom to top, in .io order; the drawing follows that (checked
+  against results/int8/layout/1_floorplan.png)
 - die sizes: final report section 4.3 (286.4 x 277.2 um INT8, 221.1 x 211.7 um INT4)
 INT8 has 74 pins, INT4 58; the 16 INT8-only data pins (x_data[7:4], w_data[7:4], b_data[22:15]) are blue.
 """
@@ -59,7 +61,8 @@ line(xd_c, 578, xd_c, Y1 + ST + 10, MUTED, 3, "m")        # data in, up to the c
 
 # right: b_addr[5:0] out, gap, b_data[22:0] in (bits 22..15 only on INT8)
 ys = side_slots(30, Y0 + 20, Y1 - 20)
-rgt = [("b_addr", INK)] * 6 + [None] + [("b_data", BLUE)] * 8 + [("b_data", INK)] * 15
+# top to bottom: Innovus fills the left and right edges bottom to top in .io order (io_order = default)
+rgt = [("b_data", INK)] * 15 + [("b_data", BLUE)] * 8 + [None] + [("b_addr", INK)] * 6
 for y, p in zip(ys, rgt):
     if p: line(X1, y, X1 + ST, y, p[1], 3.5)
 ba = [y for y, p in zip(ys, rgt) if p and p[0] == "b_addr"]; bd = [y for y, p in zip(ys, rgt) if p and p[0] == "b_data"]
@@ -70,8 +73,7 @@ line(928, bd_c, X1 + ST + 10, bd_c, MUTED, 3, "m")        # data in, left to the
 
 # left: control pins, each an arrow (in: toward the die, out: away from it)
 ys_l = side_slots(8, Y0 + 35, Y1 - 35)
-left = [("clk", "in"), ("rst_n", "in"), ("start", "in"), ("busy", "out"), ("done", "out"),
-        ("class_out", "out"), ("class_out", "out"), ("class_out", "out")]
+left = [("class_out", "out")] * 3 + [("done", "out"), ("busy", "out"), ("start", "in"), ("rst_n", "in"), ("clk", "in")]
 for y, (n, d) in zip(ys_l, left):
     if n == "class_out": line(X0, y, X0 - ST, y, INK, 3.5)
     elif d == "in": line(262, y, X0 - 8, y, INK, 3, "i")
@@ -107,9 +109,9 @@ labels = [
     p(X0 + 20, 292, X1 - X0 - 40, f'<span style="color:{BLUE}">INT8</span> 286.4 × 277.2 µm', "center"),
     p(X0 + 20, 328, X1 - X0 - 40, f'<span style="color:{ORANGE}">INT4</span> 221.1 × 211.7 µm', "center"),
 ]
-for (n, d), y in zip(left[:5], ys_l[:5]):
-    labels.append(p(20, y - 16, 230, n, "right"))
-labels.append(p(10, ys_l[6] - 16, 240, "class_out 3", "right"))
+for (n, d), y in zip(left, ys_l):
+    if n != "class_out": labels.append(p(20, y - 16, 230, n, "right"))
+labels.append(p(10, (co[0] + co[-1]) / 2 - 16, 240, "class_out 3", "right"))
 assert len(labels) + 1 <= 24, len(labels)
 
 facts = f'''<div class="facts col" style="flex:1">
@@ -130,7 +132,7 @@ html = f'''<section id="pinout" data-transition="fade">
 </div>
 {facts}
 </div>
-<div class="foot"><p>Source: rtl/kws_top.v; flow/tsmc18/kws_int8.io, kws_int4.io; final report Table 4 and §4.3</p><div class="pg"></div></div>
+<div class="foot"><p>Source: rtl/kws_top.v, kws_accel.v; flow/tsmc18/kws_int8.io, kws_int4.io; final report Tables 2 and 4, §4.3</p><div class="pg"></div></div>
 <aside>This is the pinout of our chip. Both versions have the same pins except for the data widths. On the left are the control pins: clock, reset and start come in, and busy, done and the 3-bit word number go out. The three memories stay outside the chip. The weight memory is on top, with a 13-bit address and an 8- or 4-bit data bus. The input memory is at the bottom, and the bias memory is on the right. The blue pins exist only on the INT8 chip: going to 4 bits removes 16 data pins, so the INT8 chip has 74 pins and the INT4 chip 58. These are the sides we gave Innovus in the pin files, so they match the layouts.</aside>
 </section>
 '''
