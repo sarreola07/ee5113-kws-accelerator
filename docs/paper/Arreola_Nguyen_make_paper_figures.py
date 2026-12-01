@@ -70,7 +70,7 @@ def weight_histograms():
 
     ax = axes[0]
     ax.hist(w1.ravel(), bins=60, color=COLOR["FP32"], ec="white", lw=0.2)
-    ax.set_title(f"FP32 ({w1.size:,} weights)", pad=3)
+    ax.set_title("FP32", pad=3)
     ax.set_xlabel("weight value")
     ax.set_xticks([-0.5, 0, 0.5], ["−0.5", "0", "0.5"])
 
@@ -81,7 +81,7 @@ def weight_histograms():
         ax.bar(levels, counts, width=1.0 if bits > 4 else 0.7, color=COLOR[bits], lw=0)
         ax.set_xlim(-q - 1.5, q + 1.5)
         ax.set_xticks([-q, 0, q], [f"−{q}", "0", f"{q}"])
-        ax.set_title(f"INT{bits} QAT ({2 * q + 1} levels)", pad=3)
+        ax.set_title(f"INT{bits} (QAT)", pad=3)
         ax.set_xlabel("integer level")
 
     axes[0].set_ylabel("number of weights")
