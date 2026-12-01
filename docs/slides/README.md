@@ -2,7 +2,7 @@
 
 - **Status:** 14 slides, complete:
   - the FPGA slide has the board results of the merged design (Nexys A7-100T) and six board photos (2026-12-01);
-  - the title slide has the date (November 21, 2026).
+  - the title slide has the presentation date, December 3, 2026.
 - **Final files:** export the finished deck as `.pptx` and `.pdf` (the deck's Download menu) and commit both to this
   folder as `Arreola_Nguyen_KWS_Slides.pptx` and `Arreola_Nguyen_KWS_Slides.pdf`.
 - **Length:** about 10 minutes. That is the team's own target; the course sets no length.
@@ -25,7 +25,7 @@
 
 | # | Section | Slide | Numbers and claims | Source |
 |---|---|---|---|---|
-| 1 | Title page | Title | title, subtitle, names, course, instructor, Fall 2026, date (November 21, 2026) | final report cover |
+| 1 | Title page | Title | title, subtitle, names, course, instructor, Fall 2026, presentation date (December 3, 2026) | final report cover |
 | 2 | Outline | Outline | the five sections | course guidelines |
 | 3 | Overview | Problem and System | the question from the proposal; the six words; system figure | `docs/reference/Project_Proposal.pdf` p1; report Figure 1 |
 | 4 | Design | Network and Quantization | Speech Commands v0.02, 23,154 clips (18,470 / 2,254 / 2,430); MFCC 25 × 10 = 250; 250 → 32 → 6; FP32 then QAT per bit width; histograms of the 8,000 layer-1 weights | `python/config.py`, `results/python/logs/prepare_data.txt`, `results/python/float_weights.npz`, `qmodel_int*.npz` |
