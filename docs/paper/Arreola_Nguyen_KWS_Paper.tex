@@ -35,7 +35,7 @@ San Antonio, TX, USA}}
 
 \begin{abstract}
 Always-on keyword spotting must fit into a very small power and area budget, which makes the arithmetic precision of the accelerator a key design choice.
-This paper compares 8-bit (INT8) and 4-bit (INT4) versions of one keyword-spotting accelerator, taken from Verilog to a routed layout with the same library, constraints and flow.
+This paper compares 8-bit (INT8) and 4-bit (INT4) versions of one keyword-spotting accelerator, taken from Verilog to a routed layout with the same library, constraints and flow. % weights/int8/kws_params.vh, weights/int4/kws_params.vh (KWS_BW)
 A 250-32-6 fully connected network recognizes six words of the Google Speech Commands dataset from 250 MFCC features and is fine-tuned with quantization-aware training (QAT) for each bit width. % python/config.py (N_INPUTS, N_HIDDEN, WORDS)
 One parameterized Verilog core with a single shared multiply-accumulate unit builds both chips and matches the Python integer model bit for bit on 200 test clips. % tb/tb_kws.v; weights/int*/kws_params.vh (KWS_N_TEST)
 After synthesis and place and route in TSMC 180~nm, both chips meet timing at 100~MHz at the slow corner. % results/RESULTS.md
@@ -55,11 +55,11 @@ Because this keyword-spotting (KWS) function listens all the time, running it on
 Today that circuit is often a small neural network~\cite{zhang2017hello,shan2021kws}.
 
 Almost all of the work in such a network is multiplication and addition.
-In software these numbers are normally 32-bit floating point, but neural networks still work well with much smaller integers, such as 8 or 4~bits~\cite{jacob2018quant}.
+In software these numbers are normally 32-bit floating point, but neural networks still work well with much smaller integers, such as 8 or 4~bits~\cite{jacob2018quant}. % FP32 model: results/python/results.csv; 8 and 4 bits: weights/int*/kws_params.vh (KWS_BW)
 In hardware the bit width matters a great deal: the multiplier, the adder and the registers shrink, the weight memory gets smaller, and the energy of every operation and memory access falls~\cite{horowitz2014energy,sze2017efficient}.
 How much of this saving survives a real synthesis and layout flow, and how much recognition accuracy it costs, is what a designer needs to know before fixing the precision of an always-on accelerator.
 
-This paper answers that question for one concrete design: if the same KWS accelerator is built with 4-bit instead of 8-bit numbers, how much power and chip area is saved, and how much accuracy is lost?
+This paper answers that question for one concrete design: if the same KWS accelerator is built with 4-bit instead of 8-bit numbers, how much power and chip area is saved, and how much accuracy is lost? % weights/int*/kws_params.vh (KWS_BW)
 To make the comparison fair, the two versions share everything except the bit width: the network, the Verilog source, the standard-cell library, the timing constraints and the synthesis and place-and-route scripts.
 A small network and a single shared multiply-accumulate (MAC) unit (Fig.~\ref{fig:arch}) keep the design small enough to take both versions through the complete flow, from Verilog to a routed and checked layout.
 
@@ -76,16 +76,16 @@ A small network and a single shared multiply-accumulate (MAC) unit (Fig.~\ref{fi
   dot/.style={circle, fill, inner sep=0pt, minimum size=2.6pt}]
 % ---- software (Python on the PC)
 \node[sw, minimum width=2.8cm] (swc) at (1.4,6.525)
-  {\textbf{PC, per clip (Python)}\\ MFCC ($25\times10$),\\ quantized to BW bits};
+  {\textbf{PC, per clip (Python)}\\ MFCC ($25\times10$),\\ quantized to BW bits}; % python/config.py (N_FRAMES, N_MFCC)
 \node[sw, minimum width=5.6cm] (swo) at (5.8,6.525)
   {\textbf{Offline (Python)}\\ training with QAT, export of the\\ integer weights and biases};
 % ---- external memories (rtl/kws_accel.v ports; sizes from weights/int*/kws_params.vh)
-\node[mem] (mx) at (1.3,5.2) {input memory\\ $250\times$BW};
-\node[mem] (mw) at (4.3,5.2) {weight memory\\ $8{,}192\times$BW};
-\node[mem] (mb) at (7.3,5.2) {bias memory\\ $38\times$ACC\_W};
-\draw[->] (1.3,6.05) -- (1.3,5.55) node[midway,right,lab] {250 inputs};
-\draw[->] (4.3,6.05) -- (4.3,5.55) node[midway,right,lab] {8,192 weights};
-\draw[->] (7.3,6.05) -- (7.3,5.55) node[midway,right,lab] {38 biases};
+\node[mem] (mx) at (1.3,5.2) {input memory\\ $250\times$BW}; % weights/int*/kws_params.vh (KWS_N_IN)
+\node[mem] (mw) at (4.3,5.2) {weight memory\\ $8{,}192\times$BW}; % weights/int*/kws_params.vh (KWS_N_WEIGHTS)
+\node[mem] (mb) at (7.3,5.2) {bias memory\\ $38\times$ACC\_W}; % weights/int*/kws_params.vh (KWS_N_BIASES)
+\draw[->] (1.3,6.05) -- (1.3,5.55) node[midway,right,lab] {250 inputs}; % weights/int*/kws_params.vh (KWS_N_IN)
+\draw[->] (4.3,6.05) -- (4.3,5.55) node[midway,right,lab] {8,192 weights}; % weights/int*/kws_params.vh (KWS_N_WEIGHTS)
+\draw[->] (7.3,6.05) -- (7.3,5.55) node[midway,right,lab] {38 biases}; % weights/int*/kws_params.vh (KWS_N_BIASES)
 % ---- chip boundary
 \draw[dashed, line width=0.8pt, rounded corners=2pt] (0,0) rectangle (8.6,4.45);
 \node[anchor=north west, font=\scriptsize\itshape, inner sep=0pt] at (0,-0.12)
@@ -96,7 +96,7 @@ A small network and a single shared multiply-accumulate (MAC) unit (Fig.~\ref{fi
 \node[op] (add) at (5.85,3.3) {$+$};
 \node[blk, minimum width=1.4cm] (acc) at (7.6,3.3) {accumulator\\ ACC\_W bits};
 % ---- row 2: hidden buffer, ReLU/requantize, argmax
-\node[blk, minimum width=2.3cm] (hbuf) at (1.75,1.75) {hidden buffer\\ $32\times$BW registers};
+\node[blk, minimum width=2.3cm] (hbuf) at (1.75,1.75) {hidden buffer\\ $32\times$BW registers}; % rtl/kws_accel.v (hbuf, N_HID = 32)
 \node[blk, minimum width=1.9cm] (relu) at (4.75,1.75) {ReLU, round,\\ ${\gg}\,$SHIFT, clip};
 \node[blk, minimum width=1.5cm] (arg) at (7.6,1.75) {argmax\\ (strict $>$)};
 % ---- row 3: control
@@ -121,7 +121,7 @@ A small network and a single shared multiply-accumulate (MAC) unit (Fig.~\ref{fi
 \node[lab, anchor=west] at (7.65,4.65) {\sig{b\_data}};
 % ---- MAC
 \draw[->] (mux.east) -- (mul.west) node[midway,above,lab] {act} node[midway,below,lab] {BW};
-\draw[->] (mul.east) -- (add.west) node[midway,above,lab] {prod} node[midway,below,lab] {2BW};
+\draw[->] (mul.east) -- (add.west) node[midway,above,lab] {prod} node[midway,below,lab] {2BW}; % rtl/kws_accel.v (prod is 2*BW bits)
 \draw[->] (add.east) -- (acc.west) node[midway,above,lab] {sum};
 % ---- accumulator to adder (feedback), ReLU and argmax
 \coordinate (p1) at (7.6,2.6);
@@ -161,7 +161,7 @@ Dedicated chips go further: Shan et al.~\cite{shan2021kws} built a 510-nW wake-u
 Such chips show how far the power can be pushed when the whole circuit is specialized for one task.
 
 \emph{Data and features.}
-The Google Speech Commands dataset~\cite{warden2018speech} provides one-second recordings of short spoken words for training and testing limited-vocabulary speech recognizers.
+Warden~\cite{warden2018speech} released the Google Speech Commands dataset, one-second recordings of short spoken words for training and testing limited-vocabulary speech recognizers.
 Mel-frequency cepstral coefficients (MFCCs)~\cite{davis1980mfcc} compress each short frame of audio into a few coefficients and are the usual front end of small keyword spotters~\cite{zhang2017hello}.
 
 \emph{Quantization and hardware cost.}
@@ -190,6 +190,7 @@ The network is first trained in FP32 with PyTorch (Adam, 60 epochs, dropout 0.1)
 Two quantized versions are then made for each bit width.
 Post-training quantization only rounds the trained weights.
 QAT fine-tunes the network for 30 more epochs with the integer arithmetic of the hardware simulated in the forward pass~\cite{jacob2018quant}; the rounding passes its gradient straight through, so the weights can adapt to it. % python/config.py (QAT_EPOCHS); python/train.py (QATMLP, _round_ste)
+In each run the epoch with the best validation accuracy is kept. % python/train.py (best_val, best_state)
 Table~\ref{tab:accuracy} lists the accuracies.
 Every INT accuracy is measured with the bit-exact integer model of Section~\ref{sec:intmath}, not with the floating-point training graph. % python/train.py
 
@@ -201,8 +202,7 @@ Fig.~\ref{fig:hist} shows the 8,000 layer-1 weights before and after quantizatio
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/Arreola_Nguyen_fig_weight_hist.pdf}
-\caption{Histograms of the 8,000 layer-1 weights: FP32 values (left) and the integer levels of the QAT models at INT8 ($-127$ to 127) and INT4 ($-7$ to 7). % results/python/float_weights.npz, qmodel_int8.npz, qmodel_int4.npz
-Made by \sig{Arreola\_Nguyen\_make\_paper\_figures.py}.}
+\caption{Histograms of the 8,000 layer-1 weights: FP32 values (left) and the integer levels of the QAT models at INT8 ($-127$ to 127) and INT4 ($-7$ to 7).} % results/python/float_weights.npz, qmodel_int8.npz, qmodel_int4.npz
 \label{fig:hist}
 \end{figure}
 
@@ -226,12 +226,12 @@ INT rows use the bit-exact integer model (\sig{python/quant.py}).}
 \end{table}
 
 \subsection{Integer Arithmetic}\label{sec:intmath}
-Inputs, weights and hidden values are signed BW-bit integers limited to $[-Q,Q]$ with $Q=2^{\mathrm{BW}-1}-1$, which is 127 for INT8 and 7 for INT4. % weights/int*/kws_params.vh (KWS_QMAX)
+Inputs, weights and hidden values are BW-bit integers: inputs and weights lie in $[-Q,Q]$ and hidden values in $[0,Q]$, with $Q=2^{\mathrm{BW}-1}-1$, which is 127 for INT8 and 7 for INT4. % python/quant.py (quantize, requant); weights/int*/kws_params.vh (KWS_QMAX)
 Each layer has one symmetric weight scale (the largest weight maps to~$Q$), the input clipping range is chosen for the lowest quantization error, and the biases are stored as integers at the scale of the accumulator. % python/quant.py (weight_scale, choose_input_scale, build_int_model)
 For one clip $x$ the hardware computes
 \begin{align}
 a_j &= b^{(1)}_j + \textstyle\sum_{i=0}^{249} W^{(1)}_{j,i}\, x_i, \qquad j=0,\dots,31 \label{eq:l1}\\ % weights/int*/kws_params.vh (KWS_N_IN, KWS_N_HID)
-h_j &= \min\!\big(\big(\max(a_j,0)+2^{S-1}\big)\gg S,\; Q\big) \label{eq:requant}\\
+h_j &= \min\!\big(\big(\max(a_j,0)+2^{S-1}\big)\gg S,\; Q\big) \label{eq:requant}\\ % python/quant.py (requant); rtl/kws_accel.v (ROUND, relu, rounded, h_new)
 o_k &= b^{(2)}_k + \textstyle\sum_{j=0}^{31} W^{(2)}_{k,j}\, h_j, \qquad k=0,\dots,5 \label{eq:l2}\\ % weights/int*/kws_params.vh (KWS_N_OUT)
 c &= \arg\max\nolimits_k\, o_k \label{eq:argmax}
 \end{align}
@@ -356,7 +356,7 @@ In the speed-pushed runs the critical path starts at the input counter register,
 It is 3.73~ns at INT8 and 3.17~ns at INT4, so \fmax{} rises from 268 to 315~MHz (+17.5\%), because both the multiplier and the adder are shorter. % results/int*/kws_int*_fmax_qor.rpt (slack -1727.5 / -1174.9 ps); results/RESULTS.md
 
 \begin{table}[!t]
-\caption{ASIC Results in TSMC 180~nm (tsmc18), Slow Corner, 100~MHz}
+\caption{ASIC Results in TSMC 180~nm (tsmc18), Slow Corner, 100~MHz} % results/RESULTS.md (library, corner, clock)
 \label{tab:asic}
 \centering
 \setlength{\tabcolsep}{4pt}
@@ -386,7 +386,7 @@ Energy per word (nJ) & 317.8 & 158.7 & $-50.1$\% \\ % results/RESULTS.md (power 
 DRC / connectivity / antenna & clean & clean & \\ % results/int*/kws_int*.drc.rpt, .conn.rpt, .antenna.rpt
 \bottomrule
 \end{tabular}\\[3pt]
-\parbox{\columnwidth}{\footnotesize Power: tool estimates with a default switching activity of 0.2 (none from simulation), without the external weight memory, slow corner only. % results/int*/kws_int*_innovus_power.rpt
+\parbox{\columnwidth}{\footnotesize Power: tool estimates without switching activity from simulation (Innovus: default activity 0.2), without the external weight memory, slow corner only. % results/int*/kws_int*_innovus_power.rpt
 \fmax: separate synthesis-only runs at a 2-ns target without I/O delays, not the routed chips. % flow/tsmc18/kws_fast.sdc
 Energy: routed power $\times$ 82.7~\textmu s. No LVS or gate-level simulation.} % results/RESULTS.md
 \end{table}
@@ -403,7 +403,7 @@ CCOpt needs only 4 clock buffers for INT8 and 2 for INT4. % results/int*/kws_int
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/Arreola_Nguyen_fig_layouts.png}
-\caption{Routed INT8 (left, 286.4~\um{}$\,\times\,$277.2~\um) and INT4 (right, 221.1~\um{}$\,\times\,$211.7~\um) chips drawn at the same scale in Innovus. % report Section 4.3 and Figure 13
+\caption{Routed INT8 (left, 286.4~\um{}$\,\times\,$277.2~\um) and INT4 (right, 221.1~\um{}$\,\times\,$211.7~\um) layouts from Innovus, shown at the same scale. % report Section 4.3 and Figure 13
 The INT4 chip has 41.1\% less area and three Metal4 power stripes instead of four.} % results/RESULTS.md; report Section 4.3
 \label{fig:layouts}
 \end{figure}
@@ -437,7 +437,7 @@ At 100~MHz the path from the ROM read through the MAC to the accumulator failed 
 Table~\ref{tab:fpga} summarizes the resources and the tests; the 13,762~LUTs include the ROMs that hold the weights and the 200 test clips, and no block RAM or DSP slice is used. % results/fpga/nexys4ddr/utilization.rpt
 
 \begin{table}[!t]
-\caption{FPGA Resources and Board Tests (Nexys A7-100T, 50~MHz)}
+\caption{FPGA Resources and Board Tests (Nexys A7-100T, 50~MHz)} % results/RESULTS.md (FPGA); fpga/kws_fpga_top.v (MMCM, 50 MHz)
 \label{tab:fpga}
 \centering
 \begin{tabular}{@{}ll@{}}
@@ -472,46 +472,47 @@ Here ``same as Python'' compares only the predicted word, not the scores, and th
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/Arreola_Nguyen_fig_board_words.jpg}
-\caption{Words 15 to 20 of one live session on the Nexys A7-100T: \emph{yes, no, off} (top) and \emph{on, left, right} (bottom), spoken into the PC microphone. % docs/report/screenshots/fpga/F1..F7
+\caption{Words 15 to 20 of one live session on the Nexys A7-100T (words 1 to 14 are not shown): \emph{yes, no, off} (top) and \emph{on, left, right} (bottom), spoken into the PC microphone. % docs/report/screenshots/fpga/F1..F7
 The display shows the INT8 word (SW15 down, LED15 off). In every photo LED13 (INT8 and INT4 both equal Python), LED11 (self-test passed) and LED10 (word from the PC) are on; LED[2:0] and LED[6:4] give the INT8 and INT4 classes. % fpga/kws_fpga_top.v (LED map)
-For word 18, INT8 heard \emph{on} and INT4 heard \emph{off}, and both matched their Python models. The photos show the demonstration working; they do not measure accuracy.}
+For word 18, INT8 heard \emph{on} and INT4 heard \emph{off}, and both matched their Python models. The photos show the demonstration working; they do not measure accuracy.} % docs/report/screenshots/fpga/F4_nexys_a7_word18_on.jpg (LEDs 13, 11, 10, 5, 4, 1 lit)
 \label{fig:board}
 \end{figure}
 
 %=====================================================================
 \section{Conclusion}\label{sec:conclusion}
 A keyword-spotting accelerator was designed in Verilog and taken from RTL to a routed layout at 8 and 4~bits, from one parameterized core with a single shared MAC unit, a 32-entry hidden buffer, a shift-based requantization and an argmax. % rtl/kws_accel.v
+\newpage % column break that balances the two columns of the last page (IEEE); move or remove it if the text changes
 Both versions match the Python integer model bit for bit on 200 test clips, meet setup and hold timing at 100~MHz at the slow corner in TSMC 180~nm, and are clean in the DRC, connectivity and antenna checks of Innovus; % results/RESULTS.md; tb/tb_kws.v
 both also run together from one bitstream on a Nexys A7-100T board with live words.
 Compared with INT8, the INT4 chip has half the estimated power and energy per word (1.919 vs.\ 3.843~mW), 41.1\% less chip area and a 17.5\% higher synthesis-only \fmax, while QAT limits the accuracy loss to 1.53~points (86.67\% to 85.14\%). % results/RESULTS.md; results/python/results.csv
-For a task such as recognizing a handful of words, 4-bit hardware is therefore a good trade.
-Next steps are an on-chip SRAM macro for the weights so that the memory power is included, switching activity from simulation for the power estimate, more corners together with LVS and gate-level simulation, and even lower precision such as 2-bit weights.
-The RTL, scripts and reports are available at \url{https://github.com/sarreola07/ee5113-kws-accelerator}.
+For a task such as recognizing a handful of words, 4-bit hardware is therefore a good trade. % weights/int4/kws_params.vh (KWS_BW); report Section 5
+Next steps are an on-chip SRAM macro for the weights so that the memory power is included, switching activity from simulation for the power estimate, more corners together with LVS and gate-level simulation, and even lower precision such as 2-bit weights. % report Section 5 (next steps)
+The RTL, scripts and reports are available at \url{https://github.com/sarreola07/ee5113-kws-accelerator}. % report Appendix (repository link)
 
 %=====================================================================
 % References: IEEE style, numbered in order of first citation (metadata from the report's
 % reference list in docs/report/EE5113_Final_Project_Report.docx, plus [2], [4] and [5]).
 \begin{thebibliography}{11}
 \bibitem{zhang2017hello}
-Y.~Zhang, N.~Suda, L.~Lai, and V.~Chandra, ``Hello Edge: Keyword spotting on microcontrollers,'' arXiv:1711.07128, 2017.
+Y.~Zhang, N.~Suda, L.~Lai, and V.~Chandra, ``Hello Edge: Keyword Spotting on Microcontrollers,'' arXiv:1711.07128, 2017.
 
 \bibitem{shan2021kws}
-W.~Shan \emph{et al.}, ``A 510-nW wake-up keyword-spotting chip using serial-FFT-based MFCC and binarized depthwise separable CNN in 28-nm CMOS,'' \emph{IEEE J. Solid-State Circuits}, vol.~56, no.~1, pp.~151--164, Jan. 2021, doi:~10.1109/JSSC.2020.3029097.
+W.~Shan \emph{et al.}, ``A 510-nW Wake-Up Keyword-Spotting Chip Using Serial-FFT-Based MFCC and Binarized Depthwise Separable CNN in 28-nm CMOS,'' \emph{IEEE J. Solid-State Circuits}, vol.~56, no.~1, pp.~151--164, Jan. 2021, doi:~10.1109/JSSC.2020.3029097.
 
 \bibitem{jacob2018quant}
-B.~Jacob \emph{et al.}, ``Quantization and training of neural networks for efficient integer-arithmetic-only inference,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2018.
+B.~Jacob \emph{et al.}, ``Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2018.
 
 \bibitem{horowitz2014energy}
 M.~Horowitz, ``1.1 Computing's energy problem (and what we can do about it),'' in \emph{IEEE ISSCC Dig. Tech. Papers}, 2014, pp.~10--14, doi:~10.1109/ISSCC.2014.6757323.
 
 \bibitem{sze2017efficient}
-V.~Sze, Y.-H. Chen, T.-J. Yang, and J.~S. Emer, ``Efficient processing of deep neural networks: A tutorial and survey,'' \emph{Proc. IEEE}, vol.~105, no.~12, pp.~2295--2329, Dec. 2017, doi:~10.1109/JPROC.2017.2761740.
+V.~Sze, Y.-H. Chen, T.-J. Yang, and J.~S. Emer, ``Efficient Processing of Deep Neural Networks: A Tutorial and Survey,'' \emph{Proc. IEEE}, vol.~105, no.~12, pp.~2295--2329, Dec. 2017, doi:~10.1109/JPROC.2017.2761740.
 
 \bibitem{warden2018speech}
-P.~Warden, ``Speech Commands: A dataset for limited-vocabulary speech recognition,'' arXiv:1804.03209, 2018.
+P.~Warden, ``Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition,'' arXiv:1804.03209, 2018.
 
 \bibitem{davis1980mfcc}
-S.~Davis and P.~Mermelstein, ``Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences,'' \emph{IEEE Trans. Acoustics, Speech, and Signal Processing}, vol.~28, no.~4, pp.~357--366, 1980.
+S.~Davis and P.~Mermelstein, ``Comparison of Parametric Representations for Monosyllabic Word Recognition in Continuously Spoken Sentences,'' \emph{IEEE Trans. Acoustics, Speech, and Signal Processing}, vol.~28, no.~4, pp.~357--366, 1980.
 
 \bibitem{weste2011cmos}
 N.~Weste and D.~Harris, \emph{CMOS VLSI Design: A Circuits and Systems Perspective}, 4th~ed. Boston, MA, USA: Addison-Wesley, 2011.
