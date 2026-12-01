@@ -64,6 +64,11 @@ Two students work on it from Mac, Windows and crosby3, and GitHub is how they st
   Never hand-edit them. If `ACC_W` or `SHIFT` changes in `kws_params.vh`, update the parameters in
   `rtl/kws_top.v` and `fpga/kws_fpga_top.v` too.
 - The same `rtl/kws_accel.v` is used by simulation, the ASIC flow and the FPGA. There is only one copy.
+- **File names (REQUIRED):** every new code file and every new deliverable starts with both students' last names,
+  `Arreola_Nguyen_`, for example `docs/paper/Arreola_Nguyen_KWS_Paper.tex` and its PDF, figure script and figures.
+  Existing files keep their names, because the simulation, ASIC and FPGA scripts load them by name. Progress logs
+  keep the `YYYY-MM-DD-<milestone>.md` names, and photos and screenshots keep descriptive names
+  (`docs/report/screenshots/fpga/F1_…`).
 - The tsmc18 library files (`slow.lib`, `all.lef`, `gds2_innovus-2.map`) are licensed course files: they
   are copied into `flow/tsmc18/` on crosby3 and are git-ignored. **Never commit them** (the repo is public).
 - Never commit tool run directories (`work/`, `fpga/work/`, `flow/tsmc18/out_*`, `*.enc.dat`, logs).

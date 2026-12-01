@@ -117,7 +117,7 @@ fpga\build.bat nexys4ddr program                   # Windows: rebuild (~20 min) 
 | Model trained on Speech Commands, INT8/INT4 QAT export | ✅ 86.7 % / 85.1 % |
 | RTL + testbench (bit-exact vs Python, every layer, 200 real clips) | ✅ 0 mismatches, INT8 & INT4 |
 | Synthesis + place & route (tsmc18), DRC/connectivity/antenna | ✅ both precisions, timing met at 100 MHz |
-| FPGA demo (switches, power-on self-test, UART report, PC microphone) | ✅ simulated; ✅ on a Nexys A7-100T: self-test PASS, 200 clips sent from the PC = Python (400/400); ✅ bitstreams for Nexys 4 DDR/A7 and Nexys 4, both with the microphone input (50 MHz, timing met; the Nexys 4 one not yet tried on a board) |
+| FPGA demo (switches, power-on self-test, UART report, PC microphone) | ✅ simulated; ✅ on a Nexys A7-100T: self-test PASS, 200 clips sent from the PC = Python (400/400), photos of six live words (`docs/report/screenshots/fpga/`); ✅ bitstreams for Nexys 4 DDR/A7 and Nexys 4, both with the microphone input (50 MHz, timing met; the Nexys 4 one not yet tried on a board) |
 | Final report and slides | ✅ `docs/report/` (updated 2026-11-21: both names, date, §4.6 FPGA demonstration) ; ✅ slides: 14 slides, the source of every number in `docs/slides/README.md` (still to add: the board photo) |
 | Optional: INT6, gpdk045 flow, block-RAM ROMs (see `alt/`) | ⏳ |
 

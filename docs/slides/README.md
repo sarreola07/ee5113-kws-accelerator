@@ -1,8 +1,10 @@
 # Final presentation slides
 
-- **Status:** 14 slides. The FPGA slide has the board results of the merged design (Nexys A7-100T), and the title slide
-  has the date (November 21, 2026). Still to add: the board photo.
-- **Final files:** export the finished deck as `.pptx` and `.pdf` and commit both to this folder.
+- **Status:** 14 slides, complete:
+  - the FPGA slide has the board results of the merged design (Nexys A7-100T) and six board photos (2026-12-01);
+  - the title slide has the date (November 21, 2026).
+- **Final files:** export the finished deck as `.pptx` and `.pdf` (the deck's Download menu) and commit both to this
+  folder as `Arreola_Nguyen_KWS_Slides.pptx` and `Arreola_Nguyen_KWS_Slides.pdf`.
 - **Length:** about 10 minutes. That is the team's own target; the course sets no length.
 - **Required sections, in this order** (`docs/reference/Final_Project_Guidelines.pdf`, p1–2):
   1. title page (project title and student names)
@@ -33,7 +35,7 @@
 | 8 | Results | Bit-Exact Verification | 0 mismatches in 6,400 hidden values, 1,200 scores and 200 classes per precision; 176 / 177 of 200 words correct | `tb/tb_kws.v`, `weights/int*/summary.txt` |
 | 9 | Results | Chip Layouts | 79,401 → 46,802 µm² (−41 %); setup slack +0.079 / +0.228 ns at 100 MHz; Innovus DRC, connectivity and antenna checks clean | `results/RESULTS.md`; report Figure 13 |
 | 10 | Results | INT8 vs INT4 | accuracy, chip area, power, energy per word, max clock, setup slack | `results/RESULTS.md` |
-| 11 | Results | FPGA Demonstration | on the Nexys A7-100T: self-test INT8 176/200 and INT4 177/200 correct, 200/200 same as Python each; 200 test clips sent from the PC 400/400 same as Python; 12/12 text-to-speech words; live microphone words shown; 13,762 LUTs (21.7 %), 1,431 registers, 0 block RAM, 0 DSP, setup +1.116 ns / hold +0.095 ns at 50 MHz | `docs/progress/2026-11-20-fpga-microphone.md`, `results/fpga/nexys4ddr/` |
+| 11 | Results | FPGA Demonstration | on the Nexys A7-100T: self-test INT8 176/200 and INT4 177/200 correct, 200/200 same as Python each; 200 test clips sent from the PC 400/400 same as Python; 12/12 text-to-speech words; live microphone words: all 6 shown, accuracy not measured; 13,762 LUTs (21.7 %), 1,431 registers, 0 block RAM, 0 DSP, setup +1.116 ns / hold +0.095 ns at 50 MHz; six photos of live words 15–20 (YES, NO, OFF, ON, LEFT, RIGHT), each with LED11, LED10 and LED13 on; in word 18 INT8 heard ON and INT4 heard OFF (LED6–4 = 011) | `docs/progress/2026-11-20-fpga-microphone.md`, `results/fpga/nexys4ddr/`, `docs/report/screenshots/fpga/F1…F6` |
 | 12 | Results | Design Exploration | the final design vs the earlier version in `alt/`; worth carrying forward: INT6, its 15 unit tests (run by hand, CI to add), a one-inference VCD for activity-based power, block-RAM-friendly memories; also explored: the score-checking board self-check on branch `sergio/board-check-live-voice` (simulated only) | `docs/progress/2026-11-20-design-comparison-board-check.md`, `alt/sergio_bram_design/` |
 | 13 | Conclusion | Summary | −50 % power and energy per word, −41 % chip area, −1.5 accuracy points | `results/RESULTS.md`, `results/python/results.csv` |
 | 14 | Conclusion | Conclusion and Next Steps | delivered vs the proposal (plus the FPGA demo), limits (including: live-microphone accuracy not measured), next steps | proposal; report §3.6, §4.5, §4.6; `docs/progress/2026-11-20-design-comparison-board-check.md` |
@@ -44,9 +46,8 @@ Differences on the slides are computed from the repo values; the arithmetic is i
 - accuracy: 86.67 − 85.14 = 1.53 points;
 - QAT gain at INT4: 85.14 − 83.74 = 1.40 points.
 
-## Still to fill in
-- Slide 11: the board photo. Drop `F1_nexys_a7_mic_word_closeup.jpg` into the frame; the caption under it
-  describes that photo (LED11 self-test passed, LED10 microphone word, LED13 INT8 and INT4 equal Python).
+## Still to do
+- Export the deck as `.pptx` and `.pdf` and commit both here (names above).
 
 ## Caveats the slides state (keep them when editing)
 - **Max clock** (268 / 315 MHz) comes from separate synthesis-only runs (2 ns target, no I/O delay), not from the
@@ -59,7 +60,8 @@ Differences on the slides are computed from the repo values; the arithmetic is i
   simulation.
 - **FPGA board results** come from the teammate's test of the merged design on a Nexys A7-100T
   (`docs/progress/2026-11-20-fpga-microphone.md`). "Same as Python" compares the predicted word, not the scores.
-  Live-microphone accuracy was not measured.
+  Live-microphone accuracy was not measured. The six photos show the demo working for every word, but not its
+  accuracy: they are words 15 to 20 of one session.
 
 ## Figures
 ```bash
