@@ -4,8 +4,14 @@
   - slide 6 is the chip pinout (pin diagram), added 2026-12-01;
   - the FPGA slide has the board results of the merged design (Nexys A7-100T) and six board photos (2026-12-01);
   - the title slide has the presentation date, December 3, 2026.
-- **Final files:** export the finished deck as `.pptx` and `.pdf` (the deck's Download menu) and commit both to this
-  folder as `Arreola_Nguyen_KWS_Slides.pptx` and `Arreola_Nguyen_KWS_Slides.pdf`.
+- **Final files:** `Arreola_Nguyen_KWS_Slides.pptx` (PowerPoint, 15 slides, 16:9) and `Arreola_Nguyen_KWS_Slides.pdf`.
+  - **How they were made (2026-12-02):** from the online deck as it stood (15 slides), rendered with the deck's own
+    fonts and images.
+  - **The PowerPoint:** each slide is one full-slide picture (2560×1440) with alt text. The speaker notes hold the
+    speech, so presenter view shows it. The text on the slides is part of the picture, so it can't be edited.
+  - **The PDF:** vector, with selectable text.
+  - **To refresh after editing the deck:** export from the deck's Download menu (that copy has editable text) and
+    replace both files.
 - **Length:** about 10 minutes, the team's slot on December 3 (the course sets no length).
 - **Required sections, in this order** (`docs/reference/Final_Project_Guidelines.pdf`, p1–2):
   1. title page (project title and student names)
@@ -52,7 +58,7 @@ Differences on the slides are computed from the repo values; the arithmetic is i
 - QAT gain at INT4: 85.14 − 83.74 = 1.40 points.
 
 ## Still to do
-- Export the deck as `.pptx` and `.pdf` and commit both here (names above).
+- Nothing for the files. Rehearse with the speaker script.
 
 ## Caveats the slides state (keep them when editing)
 - **Max clock** (268 / 315 MHz) comes from separate synthesis-only runs (2 ns target, no I/O delay), not from the

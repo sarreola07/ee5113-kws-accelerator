@@ -106,10 +106,28 @@ pandoc docs/slides/Arreola_Nguyen_KWS_Speaker_Script.md -s -o work/speaker_scrip
   rendered with a font configuration that hides the TeX fonts, so it matches the earlier PDF.
 
 ## Next steps
-- [ ] Export the deck as `.pptx` and `.pdf` (deck menu → Download). Commit them as
-      `docs/slides/Arreola_Nguyen_KWS_Slides.pptx` and `.pdf`.
+- [x] PowerPoint and PDF of the slides: `docs/slides/Arreola_Nguyen_KWS_Slides.pptx` and `.pdf`
+      (2026-12-02; see the update below).
 - [ ] Share the deck with chit2000 from its Share menu; it is still private.
 - [ ] Rehearse with the script; aim for 10:00 to 10:30.
 - [ ] Optional: replace the photo crops with the original photos from the chat.
 - [ ] Optional, on crosby3: confirm the manual titles for paper references [12] and [13]. Capture the INT4 layout
       again with instance names hidden (paper Fig. 3).
+
+## Update 2026-12-02: PowerPoint and PDF of the slides
+- **What:** the VLSI "PPT Slides" submission (due Dec 2) needed a PowerPoint file.
+  - `docs/slides/Arreola_Nguyen_KWS_Slides.pptx`: 15 slides, 16:9, 9 MB. Each slide is one full-slide picture
+    (2560×1440) with alt text, and the speaker notes hold the speech (key points, cue, speech).
+  - `docs/slides/Arreola_Nguyen_KWS_Slides.pdf`: the same 15 slides as a vector PDF.
+- **How:**
+  - the online deck's files and images were read from the deck;
+  - the slides were rendered in headless Chromium at 2× with the deck's own fonts, Inter and Space Grotesk
+    (`@fontsource/inter` and `@fontsource/space-grotesk` 5.1.1 from npm);
+  - the PowerPoint was built with python-pptx 1.0.2.
+- **Checks:**
+  - python-pptx reopens the file: 15 slides, notes on each;
+  - LibreOffice opens it and converts it to a 15-page PDF;
+  - all 15 slides looked at.
+- **Limit:** the slide text is part of each picture. For editable text, export from the deck's Download menu and replace
+  both files.
+
