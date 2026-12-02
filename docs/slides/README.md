@@ -6,7 +6,7 @@
   - the title slide has the presentation date, December 3, 2026.
 - **Final files:** export the finished deck as `.pptx` and `.pdf` (the deck's Download menu) and commit both to this
   folder as `Arreola_Nguyen_KWS_Slides.pptx` and `Arreola_Nguyen_KWS_Slides.pdf`.
-- **Length:** about 11 minutes. That is the team's own target; the course sets no length.
+- **Length:** about 10 minutes, the team's slot on December 3 (the course sets no length).
 - **Required sections, in this order** (`docs/reference/Final_Project_Guidelines.pdf`, p1–2):
   1. title page (project title and student names)
   2. outline
@@ -16,7 +16,10 @@
   6. results and discussion
   7. conclusion/summary
 - **Colors:** INT8 is blue and INT4 is orange on every slide.
-- **Speaker notes:** every slide has a full script, about 1,550 words in total.
+- **Speaker notes:** a 10-minute speech for one presenter in the "we" voice, 1,345 words (about 617 s). Each
+  slide's notes hold its key points (with the time for that slide), a cue (what to point at) and the speech. The
+  printable version, with the timing table and 12 likely questions with answers, is
+  `Arreola_Nguyen_KWS_Speaker_Script.md` / `.pdf` in this folder (rebuild: `docs/SETUP.md` §8).
 - **Audit:** all 291 claims on the slides, in the notes and in the footers were traced to repo files. Five wording
   problems were fixed; see `docs/progress/2026-11-20-slides-draft.md`. On 2026-11-21 the FPGA slide was rewritten with
   the board results of the merged design; its numbers were checked against `results/fpga/nexys4ddr/*.rpt` and the
@@ -53,7 +56,8 @@ Differences on the slides are computed from the repo values; the arithmetic is i
 
 ## Caveats the slides state (keep them when editing)
 - **Max clock** (268 / 315 MHz) comes from separate synthesis-only runs (2 ns target, no I/O delay), not from the
-  routed chips.
+  routed chips. The slides give the gain as +17.5 %, from the rounded 268 and 315 MHz; the conference paper gives +17.4 %,
+  from the exact slacks (268.3 / 315.0 MHz).
 - **Power** is the Innovus estimate:
   - without simulated switching activity (default 0.2);
   - without the external weight memory;

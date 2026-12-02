@@ -92,7 +92,7 @@ predicted word, not the six scores.
 | `flow/tsmc18/` | RTL Compiler + Innovus scripts, constraints, pin files, `RUN_GUIDE.md`, `results.sh`, `save_results.sh` |
 | `fpga/` | Board top, ROM files, Nexys 4 / 4 DDR pins, `build.tcl` / `program.tcl` (+ `.bat` / `.sh`), `mic_demo.py` (PC microphone → board) |
 | `results/` | Curated reports (ASIC `int8/`, `int4/`; `fpga/` incl. bitstreams; `python/` accuracy, models, figures) |
-| `docs/` | `SETUP.md`, `progress/` milestone logs, `report/` (final report + screenshots), `slides/`, `reference/` |
+| `docs/` | `SETUP.md`, `progress/` milestone logs, `report/` (final report + screenshots), `paper/` (IEEE conference paper), `slides/` (slide sources, speaker script), `reference/` |
 | `alt/sergio_bram_design/` | The other version of the design (on-chip ROMs, Genus/gpdk045 flow), kept intact |
 | `CLAUDE.md` | Instructions Claude follows on every machine |
 
@@ -118,7 +118,8 @@ fpga\build.bat nexys4ddr program                   # Windows: rebuild (~20 min) 
 | RTL + testbench (bit-exact vs Python, every layer, 200 real clips) | ✅ 0 mismatches, INT8 & INT4 |
 | Synthesis + place & route (tsmc18), DRC/connectivity/antenna | ✅ both precisions, timing met at 100 MHz |
 | FPGA demo (switches, power-on self-test, UART report, PC microphone) | ✅ simulated; ✅ on a Nexys A7-100T: self-test PASS, 200 clips sent from the PC = Python (400/400), photos of six live words (`docs/report/screenshots/fpga/`); ✅ bitstreams for Nexys 4 DDR/A7 and Nexys 4, both with the microphone input (50 MHz, timing met; the Nexys 4 one not yet tried on a board) |
-| Final report and slides | ✅ `docs/report/` (34 pages; 2026-12-01: Figure 20 with the board photos, cover dated December 3, 2026) ; ✅ slides: 15 slides with the pin diagram and the board photos, the source of every number in `docs/slides/README.md` |
+| Final report and slides | ✅ `docs/report/` (34 pages; 2026-12-01: Figure 20 with the board photos, cover dated December 3, 2026) ; ✅ slides: 15 slides with the pin diagram and the board photos, the source of every number in `docs/slides/README.md`; speaker notes are a 10-minute speech, also printable: `docs/slides/Arreola_Nguyen_KWS_Speaker_Script.pdf` |
+| Conference paper (IEEE format, 6 pages) | ✅ `docs/paper/Arreola_Nguyen_KWS_Paper.pdf`, LaTeX source next to it (builds on Overleaf; see `docs/paper/README.md`) |
 | Optional: INT6, gpdk045 flow, block-RAM ROMs (see `alt/`) | ⏳ |
 
 ## Progress log
@@ -134,3 +135,4 @@ fpga\build.bat nexys4ddr program                   # Windows: rebuild (~20 min) 
 | 2026-11-20 | [Presentation deck: 14 slides, sources of every number](docs/progress/2026-11-20-slides-draft.md) |
 | 2026-11-21 | [Handoff: continue on the Windows PC (Nexys A7-100T)](docs/progress/2026-11-21-handoff-windows.md) |
 | 2026-11-21 | [Final deliverables: merged design, report and slides](docs/progress/2026-11-21-merge-report-slides.md) |
+| 2026-12-01 | [Board photos, pin diagram, report Figure 20, 10-minute speech, IEEE conference paper](docs/progress/2026-12-01-conference-paper-photos.md) |

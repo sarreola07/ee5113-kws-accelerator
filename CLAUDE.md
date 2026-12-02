@@ -93,6 +93,7 @@ cd flow/tsmc18 && bash results.sh      # INT8 vs INT4 table from the reports
 fpga\build.bat nexys4ddr program       # Windows: build (nexys4ddr | nexys4 | nexys_a7_50t), ~20 min, then load it
 fpga\program.bat nexys4ddr             # Windows: load results/fpga/kws_fpga_top_<board>.bit (team board: Nexys A7-100T = nexys4ddr)
 python fpga/mic_demo.py                # PC microphone -> board shows the word (--clips: 200 test clips over UART)
+cd docs/paper && latexmk -pdf -outdir=../../work/paper Arreola_Nguyen_KWS_Paper.tex   # IEEE paper (then copy the PDF here)
 ```
 
 Expected results: RTL 0 mismatches on 200 clips (INT8 176/200 correct, INT4 177/200); FPGA power-on

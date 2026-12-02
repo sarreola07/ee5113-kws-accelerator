@@ -3,7 +3,7 @@
 > **This is the living setup guide.** If you follow it from top to bottom on a
 > fresh machine, you should end up able to run every part of the project.
 > Whenever a step changes, it is updated here, in the same commit as the change
-> (see `CLAUDE.md`). Last updated: **2026-11-21** (simulation commands use `powershell -ExecutionPolicy Bypass`; the team board is a Nexys A7-100T = `nexys4ddr`).
+> (see `CLAUDE.md`). Last updated: **2026-12-01** (§8: building the conference paper and the speaker script; simulation commands use `powershell -ExecutionPolicy Bypass`; the team board is a Nexys A7-100T = `nexys4ddr`).
 
 ## 0. What runs where
 
@@ -236,3 +236,30 @@ git push                              # 5. partner pulls to continue
 | Vivado sim fails with "Spawn failed" from an AI agent shell | Use `sim\run_sim.ps1`, which clears `NoDefaultCurrentDirectoryInExePath` |
 | Board not found when programming | Use the USB-PROG port, power switch ON, close other Vivado Hardware Manager windows |
 | push rejected (`fetch first`) | Run `git pull`, then `git push` again |
+
+## 8. Optional: the conference paper and the speaker script
+
+Both PDFs are committed, so this is only needed after editing their sources.
+
+**Conference paper** (`docs/paper/Arreola_Nguyen_KWS_Paper.tex`, IEEE format). Full steps: `docs/paper/README.md`.
+- **Overleaf** (nothing to install): zip the `docs/paper` folder, then New Project → Upload Project; set the main
+  document to `Arreola_Nguyen_KWS_Paper.tex` and the compiler to pdfLaTeX.
+- **Locally**: TeX Live (Linux: `sudo apt-get install texlive-latex-base texlive-latex-recommended texlive-latex-extra
+  texlive-fonts-recommended texlive-publishers texlive-pictures latexmk`), MacTeX on a Mac, or MiKTeX on Windows. Then:
+  ```bash
+  # where: laptop, repo root
+  cd docs/paper
+  latexmk -pdf -outdir=../../work/paper -interaction=nonstopmode -halt-on-error Arreola_Nguyen_KWS_Paper.tex
+  cp ../../work/paper/Arreola_Nguyen_KWS_Paper.pdf .
+  ```
+- The figures are committed; to remake them: `python docs/paper/Arreola_Nguyen_make_paper_figures.py`
+  (needs numpy, matplotlib and Pillow).
+
+**Speaker script** (`docs/slides/Arreola_Nguyen_KWS_Speaker_Script.md`). The same speech is in the online deck's
+speaker notes; keep the two the same when you edit one.
+```bash
+# where: laptop with pandoc, repo root; then open work/speaker_script.html in a browser and print it to PDF (Letter)
+pandoc docs/slides/Arreola_Nguyen_KWS_Speaker_Script.md -s -o work/speaker_script.html
+```
+Save the printed PDF as `docs/slides/Arreola_Nguyen_KWS_Speaker_Script.pdf`.
+
